@@ -75,7 +75,7 @@ This is a hint for the maximum duration of one aggregation interval. The interva
 
 #### `range`
 
-> Type: dict
+> Type: object
 
 With the members `from` and `to`, this defines the range of time, for when the data should be retrieved.
 Both members are expected as string in ISO 8601 format.
@@ -89,8 +89,68 @@ Both members are expected as string in ISO 8601 format.
 
 ### Response
 
-A JSON array containing a list of the first 100 matching metric names. For example:
+A JSON array containing the data points. Each requested target (combination of metric and aggregation) is represented by an dict in the array. Each target dict contains the following members:
+
+- `target`: string, the metric and aggregation divided by a slash `/`
+- `time_measurements`: object, the time how much time was spent in db and transfer
+- `datapoints`: array, list of array, which represent the value and timestamp
+
+
+For example:
 
 ```
-[ "foo.bar.power", "bar.foo.power", "foobar.power" ]
+[
+    {
+        "target": "foo.bar.power/min",
+        "time_measurements": {
+            "db": "0.061802",
+            "http": "92212367"
+        },
+        "datapoints": [
+            [
+                69.37970733642578,
+                1564125782000
+            ]
+        ]
+    },
+    {
+        "target": "foo.bar.power/count",
+        "time_measurements": {
+            "db": "0.061802",
+            "http": "92212367"
+        },
+        "datapoints": [
+            [
+                42,
+                1564125782000
+            ]
+        ]
+    },
+    {
+        "target": "foo.baz.power/max",
+        "time_measurements": {
+            "db": "0.061802",
+            "http": "92212367"
+        },
+        "datapoints": [
+            [
+                74.40116882324219,
+                1564125782000
+            ]            
+        ]
+    },
+    {
+        "target": "foo.baz.power/avg",
+        "time_measurements": {
+            "db": "0.061802",
+            "http": "92212367"
+        },
+        "datapoints": [
+            [
+                54.40137970732219,
+                1564125782000
+            ]            
+        ]
+    }
+]
 ```
