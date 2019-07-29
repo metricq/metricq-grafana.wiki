@@ -93,7 +93,7 @@ A JSON array containing the data points. Each requested target (combination of m
 
 - `target`: string, the metric and aggregation divided by a slash `/`
 - `time_measurements`: object, the time how much time was spent in db and transfer
-- `datapoints`: array, list of array, which represent the value and timestamp
+- `datapoints`: array, list of array, which represent the value and timestamp. The timestamp is given as milliseconds since unix epoch
 
 
 For example:
