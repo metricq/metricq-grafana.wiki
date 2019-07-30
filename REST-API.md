@@ -42,7 +42,7 @@ This will return a list of data points for the given metrics for a certain times
 A list of metrics and aggregations, which should be retrieved. Each entry is a dict with the following members:
 
 - `target_metric`: string, the name of the metric
-- `aggregations`: array of strings, the aggregation values, available are: 
+- `aggregates`: array of strings, the aggregation values, available are: 
   - min
   - max
   - avg
